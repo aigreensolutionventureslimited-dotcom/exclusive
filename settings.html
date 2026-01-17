@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sanctuary | Profile Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0A0A0B;
+            --bg-card: #161618;
+            --neon-pink: #FF007A;
+            --neon-blue: #00F0FF;
+            --text-main: #FFFFFF;
+            --text-dim: #A1A1AA;
+            --glass: rgba(255, 255, 255, 0.05);
+            --gradient: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-deep); color: var(--text-main); padding-bottom: 100px; }
+
+        /* --- Header --- */
+        .settings-header {
+            padding: 60px 7% 30px;
+            background: linear-gradient(to bottom, #1a1a2e, var(--bg-deep));
+            text-align: center;
+        }
+        .profile-avatar-wrapper {
+            position: relative; width: 120px; height: 120px; margin: 0 auto 20px;
+        }
+        .main-avatar {
+            width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--neon-blue);
+            object-fit: cover; box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        .edit-badge {
+            position: absolute; bottom: 5px; right: 5px; background: var(--gradient);
+            width: 32px; height: 32px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; font-size: 0.8rem; cursor: pointer;
+        }
+
+        /* --- Settings Grid --- */
+        .settings-container { max-width: 800px; margin: 0 auto; padding: 0 7%; }
+        
+        .settings-section {
+            background: var(--bg-card); border-radius: 24px; padding: 30px;
+            margin-bottom: 30px; border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .settings-section h2 { 
+            font-family: 'Space Grotesk'; font-size: 1.2rem; margin-bottom: 25px; 
+            display: flex; align-items: center; gap: 10px; color: var(--neon-blue);
+        }
+
+        /* --- Toggle Switches --- */
+        .setting-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .setting-row:last-child { border: none; }
+        
+        .info p { font-size: 0.95rem; font-weight: 600; }
+        .info span { font-size: 0.75rem; color: var(--text-dim); }
+
+        .switch {
+            position: relative; display: inline-block; width: 50px; height: 26px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; inset: 0;
+            background-color: #333; transition: .4s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px;
+            left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background: var(--gradient); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* --- Consent Tags Editor --- */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .tag-chip {
+            padding: 8px 16px; border-radius: 50px; background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; cursor: pointer;
+        }
+        .tag-chip.active { border-color: var(--neon-pink); color: var(--neon-pink); background: rgba(255, 0, 122, 0.05); }
+
+        .btn-save {
+            width: 100%; padding: 18px; border-radius: 15px; border: none;
+            background: var(--gradient); color: white; font-weight: 800;
+            font-size: 1rem; cursor: pointer; margin-top: 20px;
+        }
+
+        .nav-back {
+            position: absolute; top: 40px; left: 7%; color: white;
+            text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="settings-header">
+        <a href="discover.html" class="nav-back">← Back to Discover</a>
+        <div class="profile-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?auto=format&fit=crop&w=200&q=80" class="main-avatar" alt="My Profile">
+            <div class="edit-badge">✎</div>
+        </div>
+        <h1 style="font-family: 'Space Grotesk';">My Sanctuary</h1>
+        <p style="color: var(--text-dim); font-size: 0.9rem;">Member since Jan 2026</p>
+    </header>
+
+    
+
+    <main class="settings-container">
+        
+        <section class="settings-section">
+            <h2>🔒 Privacy & Safety</h2>
+            <div class="setting-row">
+                <div class="info">
+                    <p>Discreet Mode</p>
+                    <span>Hide my profile from public discovery</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="info">
+                    <p>Prevent Screenshots</p>
+                    <span>Block screen capture in chats</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>✨ My Vibe & Boundaries</h2>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 15px;">Select tags to show on your profile:</p>
+            <div class="tag-cloud">
+                <div class="tag-chip active">Consent First</div>
+                <div class="tag-chip active">Discreet</div>
+                <div class="tag-chip">Casual</div>
+                <div class="tag-chip">Long-term</div>
+                <div class="tag-chip">No DMs</div>
+                <div class="tag-chip">Open-minded</div>
+                <div class="tag-chip">Coffee first</div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>⚙️ Account</h2>
+            <div class="setting-row" style="cursor: pointer;">
+                <div class="info">
+                    <p>Change Password</p>
+                    <span>Last changed 3 months ago</span>
+                </div>
+                <span style="color: var(--text-dim);">→</span>
+            </div>
+            <div class="setting-row" style="cursor: pointer;">
+                <div class="info">
+                    <p style="color: #ff4444;">Delete Account</p>
+                    <span>Permanently remove all data</span>
+                </div>
+            </div>
+        </section>
+
+        <button class="btn-save" onclick="alert('Settings Saved!')">Save Changes</button>
+    </main>
+
+</body>
+</html>

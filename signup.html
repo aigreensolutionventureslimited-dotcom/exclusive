@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Sanctuary | Exclusive Meetups</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0A0A0B;
+            --bg-card: #161618;
+            --neon-pink: #FF007A;
+            --neon-blue: #00F0FF;
+            --text-main: #FFFFFF;
+            --text-dim: #A1A1AA;
+            --gradient: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-main); 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: radial-gradient(circle at bottom left, #1a1a2e 0%, var(--bg-deep) 100%);
+            padding: 40px 20px;
+        }
+
+        .signup-card { 
+            width: 100%; 
+            max-width: 500px; 
+            padding: 50px; 
+            background: var(--bg-card); 
+            border-radius: 32px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+        }
+
+        .step-indicator { display: flex; gap: 10px; margin-bottom: 30px; }
+        .step-dot { height: 4px; flex: 1; background: rgba(255,255,255,0.1); border-radius: 2px; transition: 0.4s; }
+        .step-dot.active { background: var(--gradient); }
+
+        h1 { font-family: 'Space Grotesk'; font-size: 2rem; margin-bottom: 10px; text-align: center; }
+        h1 span { color: var(--neon-blue); }
+        .subtitle { color: var(--text-dim); font-size: 0.9rem; text-align: center; margin-bottom: 35px; }
+
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--neon-pink); letter-spacing: 1px; margin-bottom: 8px; }
+        
+        .input-group input, .input-group select { 
+            width: 100%; 
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 15px; 
+            border-radius: 12px; 
+            color: white; 
+            outline: none; 
+            transition: 0.3s;
+        }
+
+        .input-group input:focus { border-color: var(--neon-blue); }
+
+        .checkbox-group { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; }
+        .checkbox-group input { margin-top: 5px; accent-color: var(--neon-pink); }
+        .checkbox-group p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.4; }
+
+        .btn-group { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { flex: 1; padding: 16px; border-radius: 12px; font-weight: 800; border: none; cursor: pointer; transition: 0.3s; font-size: 0.9rem; }
+        .btn-next { background: var(--gradient); color: white; }
+        .btn-back { background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+        .quick-exit { position: fixed; top: 20px; right: 20px; color: var(--text-dim); text-decoration: none; font-size: 0.7rem; font-weight: 700; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <a href="https://google.com" class="quick-exit">QUICK EXIT (ESC)</a>
+
+    <div class="signup-card">
+        <div class="step-indicator">
+            <div class="step-dot active" id="dot1"></div>
+            <div class="step-dot" id="dot2"></div>
+            <div class="step-dot" id="dot3"></div>
+        </div>
+
+        <h1>Create <span>Profile</span></h1>
+        <p class="subtitle">Join our exclusive, sex-positive community.</p>
+
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-step active" id="step1">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Unique handle" required>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Min. 8 characters" required>
+                </div>
+                <button type="button" class="btn btn-next" onclick="nextStep(2)">Continue</button>
+            </div>
+
+            <div class="form-step" id="step2">
+                <div class="input-group">
+                    <label>I identify as...</label>
+                    <select id="identity" required>
+                        <option value="" disabled selected>Select Identity</option>
+                        <option>Gay</option>
+                        <option>Lesbian</option>
+                        <option>Bisexual</option>
+                        <option>Transgender</option>
+                        <option>Non-Binary</option>
+                        <option>Queer</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" id="age" min="18" max="99" placeholder="Must be 18+" required>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-back" onclick="nextStep(1)">Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <div class="form-step" id="step3">
+                <div class="checkbox-group">
+                    <input type="checkbox" required>
+                    <p>I agree to the <strong>Radical Consent</strong> policy: I will respect all boundaries.</p>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" required>
+                    <p>I understand this is an 18+ community and I will conduct myself with respect.</p>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-back" onclick="nextStep(2)">Back</button>
+                    <button type="submit" class="btn btn-next" id="submitBtn">Finish & Discover</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // --- 1. Supabase Initialization ---
+        const SB_URL = "https://ilcngmjvqpmuifrxjrwh.supabase.co"; 
+        const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlsY25nbWp2cXBtdWlmcnhqcndoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg1NTQ4NzYsImV4cCI6MjA4NDEzMDg3Nn0.ir09_u0YiAwMZfLQ3w-DJnytDZ-lF1XbMJMJBdv8-us";
+        
+        // Fixed: Renamed variable to avoid library conflict
+        const supabaseClient = supabase.createClient(SB_URL, SB_KEY);
+
+        // --- 2. Navigation ---
+        window.nextStep = function(step) {
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById('step' + step);
+            if (target) target.classList.add('active');
+            
+            for(let i=1; i<=3; i++) {
+                const dot = document.getElementById('dot' + i);
+                if(dot) dot.classList.toggle('active', i <= step);
+            }
+        };
+
+        // --- 3. Auth & Profile Logic ---
+        async function handleSignup(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerText = "Creating Profile...";
+            btn.disabled = true;
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const username = document.getElementById('username').value;
+            const identity = document.getElementById('identity').value;
+            const age = document.getElementById('age').value;
+
+            // 1. Create the Auth User
+            const { data, error: authError } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+            });
+
+            if (authError) {
+                alert("Signup Failed: " + authError.message);
+                btn.innerText = "Finish & Discover";
+                btn.disabled = false;
+                return;
+            }
+
+            // 2. Create the Database Profile
+            if (data.user) {
+                const { error: profileError } = await supabaseClient
+                    .from('profiles')
+                    .insert([
+                        { 
+                            id: data.user.id, 
+                            username: username,
+                            identity: identity,
+                            age: parseInt(age)
+                        }
+                    ]);
+
+                if (profileError) {
+                    console.error("Profile sync error:", profileError.message);
+                }
+
+                alert("Success! Please check your email for a verification link.");
+                window.location.href = 'signin.html';
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") window.location.href = "https://google.com";
+        });
+    </script>
+</body>
+</html>
